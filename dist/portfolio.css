@@ -473,3 +473,6 @@ body {background:var(--paper);color:var(--ink)}
     text-align: center;
   }
 }
+@media (max-width: 480px) {
+  .nav-inner .top-nav { gap: 4px 10px; }
+}
