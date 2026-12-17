@@ -1,8 +1,18 @@
 (() => {
   const labels = { dashboard: 'OVERVIEW', order: 'JOB RECORD', calendar: 'CALENDAR' };
+  document.querySelector('.demo-skip')?.addEventListener('click', event => {
+    event.preventDefault();
+    document.getElementById('main-content').focus();
+  });
   const show = () => {
     const name = window.location.hash.slice(1);
     const tab = Object.hasOwn(labels, name) ? name : 'dashboard';
+    const languageSwitch = document.querySelector('[data-language-switch]');
+    if (languageSwitch) {
+      const target = new URL(languageSwitch.href);
+      target.hash = tab;
+      languageSwitch.href = target.href;
+    }
     document.querySelectorAll('[data-screen]').forEach(el => { el.hidden = el.dataset.screen !== tab; });
     document.querySelectorAll('[data-tab]').forEach(el => {
       const current = el.dataset.tab === tab; el.classList.toggle('selected', current);
@@ -10,5 +20,13 @@
     });
     document.getElementById('crumb').textContent = labels[tab]; window.scrollTo(0, 0);
   };
-  window.addEventListener('hashchange', show); show();
+  window.addEventListener('hashchange', () => {
+    if (window.location.hash === '#main-content') return;
+    show();
+    const heading = document.querySelector('[data-screen]:not([hidden]) h1');
+    if (heading) {
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }
+  }); show();
 })();

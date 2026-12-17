@@ -14,3 +14,32 @@
 html[lang="ru"] h1,html[lang="ru"] h2,html[lang="ru"] h3{letter-spacing:-.02em}
 html[lang="ru"] .logo{letter-spacing:0}
 html[lang="ru"] :lang(en){letter-spacing:.02em;font-kerning:normal}
+
+/* Readable secondary text on the dark surfaces. */
+.logo small,.menu-group,.crumb,.crumb span,.stat small,.deemph,
+.panel-label span,.card-head span,.order-card p,.info-grid>div small,
+.line-item small,.event small,.readonly,.cal-toolbar span,.cal-head,
+.cal-empty,.cal-side small,.app-footer{color:#a8bdce}
+.cal-event small{color:#c0d3e3}
+a:focus-visible,.cal-scroll:focus-visible,.sidebar nav:focus-visible{
+  outline:3px solid #ffb657;outline-offset:3px
+}
+.sidebar nav:focus-visible{outline-offset:-3px}
+.cal-scroll:focus-visible{outline-offset:-3px}
+.demo-banner a{display:inline-flex;align-items:center;min-height:44px;padding:0 5px}
+.sidebar nav a,.cta{min-height:44px;display:inline-flex;align-items:center}
+.sidebar nav a{display:flex}
+@media(max-width:850px){
+  .sidebar nav a{padding:10px 12px}
+  .sidebar nav{scroll-padding-inline:4px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.sidebar nav a:focus-visible{outline-offset:-3px}
+.demo-skip{position:absolute;left:12px;top:-100px;z-index:20;background:#fff;color:#102030;padding:12px 16px;border:2px solid #102030;border-radius:6px;font-weight:700}
+.demo-skip:focus{top:12px}
+
+@media(max-width:850px){
+  .sidebar nav{flex-wrap:wrap;overflow:visible}
+  .sidebar nav a{white-space:normal}
+}

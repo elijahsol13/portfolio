@@ -8,3 +8,17 @@ html[lang="ru"] h1,html[lang="ru"] h2,html[lang="ru"] h3{letter-spacing:-.02em}
 html[lang="ru"] .brand{letter-spacing:0}
 html[lang="ru"] .source p{letter-spacing:.015em}
 html[lang="ru"] :lang(en){letter-spacing:.02em;font-kerning:normal}
+
+/* Text colors retain at least 4.5:1 contrast on their light surfaces. */
+.brand small,.source-top,.placeholder,.footnote,.footer,.select-label,.listing-body p{color:#455e53}
+.source-top b,.listing-body .origin,.norm .name,.intro-card span{color:#205d4e}
+.counter{color:#315d49}
+.listing-head span{color:#254d3e}
+.header{flex-wrap:wrap;padding-block:12px}
+.header .back + .back{margin-left:0}
+.header .brand{min-width:0}
+.header .back{max-width:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+#results-title:focus{outline:3px solid #24679b;outline-offset:5px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media(max-width:480px){.header{justify-content:flex-start;gap:10px 16px}.header .brand{flex-basis:100%}.header .back{text-align:left}}

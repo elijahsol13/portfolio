@@ -11,7 +11,24 @@
   const cards = document.getElementById('cards');
   const counter = document.getElementById('counter');
   const city = document.getElementById('city');
+  const filterStatus = document.getElementById('filter-status');
+  const resultsTitle = document.getElementById('results-title');
+  const languageLink = document.querySelector('body header a[hreflang]');
+  const languageTarget = languageLink.getAttribute('href');
   let unique = [];
+
+  function updateLanguageLink() {
+    const target = new URL(languageTarget, document.baseURI);
+    if (run.disabled) {
+      target.searchParams.set('processed', '1');
+      target.searchParams.set('city', city.value);
+    }
+    languageLink.href = target.href;
+  }
+
+  function saveState() {
+    updateLanguageLink();
+  }
 
   function normalize(record) {
     const t = record.text.toLowerCase();
@@ -29,9 +46,10 @@
   const escapeHtml = x => String(x).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
   function showListings() {
     const filtered = unique.filter(x => city.value === 'all' || x.city === city.value);
+    filterStatus.textContent = `Показано объектов: ${filtered.length}.`;
     cards.innerHTML = filtered.length ? filtered.map(x => `<article class="listing"><div class="listing-head"><span>ВЫМЫШЛЕННЫЙ ОБЪЕКТ</span><b>$${x.usdPerMonth}</b></div><div class="listing-body"><h3>${escapeHtml(x.kind)} · ${x.bedrooms} спальн.</h3><p>${escapeHtml(x.city)} · ${escapeHtml(x.district)} · аренда в месяц</p><p class="origin">Источники публикаций: ${x.sources.map(escapeHtml).join(' + ')}</p></div></article>`).join('') : '<p class="placeholder">В выбранном городе нет объектов в этом демонстрационном наборе.</p>';
   }
-  function process() {
+  function process(restore = false) {
     const normalized = sample.map(normalize);
     const seen = new Map();
     for (const record of normalized) {
@@ -46,17 +64,37 @@
     city.disabled = false;
     run.disabled = true;
     showListings();
+    if (!restore) {
+      saveState();
+      resultsTitle.focus();
+    }
   }
   function clear() {
+    const url = new URL(location.href);
+    url.searchParams.delete('processed');
+    url.searchParams.delete('city');
+    history.replaceState(null, '', url);
     unique = [];
+    filterStatus.textContent = '';
     city.value = 'all';
     city.disabled = true;
     run.disabled = false;
     counter.textContent = 'Ожидает запуска';
     resultContent.innerHTML = '<p class="placeholder">Нажмите «Обработать объявления», чтобы увидеть структурированные поля, найденный дубль и итоговые карточки.</p>';
+    saveState();
     cards.innerHTML = '<p class="placeholder">Карточки появятся после обработки.</p>';
   }
-  run.addEventListener('click', process);
+  run.addEventListener('click', () => process());
   reset.addEventListener('click', clear);
-  city.addEventListener('change', showListings);
+  city.addEventListener('change', () => {
+    showListings();
+    saveState();
+  });
+  const params = new URLSearchParams(location.search);
+  if (params.get('processed') === '1') {
+    const selected = params.get('city');
+    if (['all', 'Phnom Penh', 'Siem Reap'].includes(selected)) city.value = selected;
+    process(true);
+    updateLanguageLink();
+  }
 })();
